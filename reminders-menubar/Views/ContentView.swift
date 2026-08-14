@@ -4,6 +4,7 @@ import EventKit
 struct ContentView: View {
     @EnvironmentObject var remindersData: RemindersData
     @ObservedObject var userPreferences = UserPreferences.shared
+    @ObservedObject var detachController = DetachedWindowController.shared
     @State private var appHasPopoverOpen = false
     @State private var keyMonitor: Any?
 
@@ -23,7 +24,16 @@ struct ContentView: View {
                 noFilterContent
             }
         }
-        .overlay(PopoverResizeHandleView().padding(4), alignment: .bottomTrailing)
+        .overlay(
+            Group {
+                // NOTE: A detached window already has native OS resize handles; the custom
+                // popover resize grabber would be redundant (and visually conflict with it).
+                if !detachController.isDetached {
+                    PopoverResizeHandleView().padding(4)
+                }
+            },
+            alignment: .bottomTrailing
+        )
         .modifier(RmbBackgroundModifier())
         .preferredColorScheme(userPreferences.rmbColorScheme.colorScheme)
         .environment(\.appHasPopoverOpen, $appHasPopoverOpen)
@@ -61,12 +71,15 @@ struct ContentView: View {
 
     private func activePopoverWindow(for event: NSEvent) -> NSWindow? {
         let popover = AppDelegate.shared.popover
-        guard popover.isShown,
-              let window = popover.contentViewController?.view.window,
-              event.window === window else {
-            return nil
+        if popover.isShown,
+           let window = popover.contentViewController?.view.window,
+           event.window === window {
+            return window
         }
-        return window
+        if let window = DetachedWindowController.shared.window, event.window === window {
+            return window
+        }
+        return nil
     }
 
     private func handlePrintableKey(_ event: NSEvent, popoverWindow: NSWindow) -> Bool {
@@ -92,6 +105,10 @@ struct ContentView: View {
             remindersData.showingRecentReminders = false
             return true
         }
+
+        // NOTE: The floating window is meant to stay open on demand — Escape only clears
+        // transient view state above, it doesn't dismiss it (unlike the transient popover).
+        guard !DetachedWindowController.shared.isDetached else { return false }
 
         AppDelegate.shared.popover.performClose(nil)
         return true

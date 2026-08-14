@@ -19,6 +19,9 @@ struct ToolbarView: View {
             FilterReminderListButton()
                 .disabled(remindersData.availableCalendars.isEmpty)
 
+            DetachWindowButton()
+                .disabled(remindersData.availableCalendars.isEmpty)
+
             UpdateAvailableButton()
 
             OpenSettingButton()

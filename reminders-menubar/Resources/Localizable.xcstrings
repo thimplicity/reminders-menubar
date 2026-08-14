@@ -5001,6 +5001,39 @@
         }
       }
     },
+    "detachWindowButtonHelp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detach into a floating window (drag to reposition)"
+          }
+        }
+      }
+    },
+    "detachedWindowAlwaysOnTopOption" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep floating window on top of other apps"
+          }
+        }
+      }
+    },
+    "detachedWindowSettingsLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Floating Window"
+          }
+        }
+      }
+    },
     "dragToResizeHelp" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13775,6 +13808,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "系統語言"
+          }
+        }
+      }
+    },
+    "reattachWindowButtonHelp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reattach to the menu bar"
           }
         }
       }

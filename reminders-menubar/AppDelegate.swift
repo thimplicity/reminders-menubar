@@ -44,15 +44,25 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let popover = NSPopover()
     lazy var statusBarItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     
-    var contentViewController: NSViewController {
+    private var _mainContentViewController: NSViewController?
+
+    /// The single shared content view controller, reused across the popover and the
+    /// detached floating window so `RemindersData` (and its EventKit observers) are never duplicated.
+    var mainContentViewController: NSViewController {
+        if let _mainContentViewController {
+            return _mainContentViewController
+        }
+
         let contentView = ContentView()
         let remindersData = RemindersData()
         let copyShortcutCoordinator = CopyShortcutCoordinator()
-        return NSHostingController(
+        let controller = NSHostingController(
             rootView: contentView
                 .environmentObject(remindersData)
                 .environmentObject(copyShortcutCoordinator)
         )
+        _mainContentViewController = controller
+        return controller
     }
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
@@ -75,7 +85,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         popover.behavior = .transient
 
         if RemindersService.shared.isAuthorized {
-            popover.contentViewController = contentViewController
+            popover.contentViewController = mainContentViewController
         }
     }
     
@@ -148,13 +158,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             requestAuthorization()
             return
         }
-        
+
+        if DetachedWindowController.shared.isDetached {
+            DetachedWindowController.shared.bringToFront()
+            return
+        }
+
         guard let button = statusBarItem.button else {
             return
         }
-        
+
         if popover.contentViewController == nil {
-            popover.contentViewController = contentViewController
+            popover.contentViewController = mainContentViewController
         }
         
         if popover.isShown || didCloseEventDate.elapsedTimeInterval < 0.01 {
