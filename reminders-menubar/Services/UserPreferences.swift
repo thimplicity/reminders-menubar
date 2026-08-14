@@ -33,6 +33,7 @@ private enum PreferencesKeys {
     static let showTagsBeforeCalendars = "showTagsBeforeCalendars"
     static let filterTagRemindersByCalendar = "filterTagRemindersByCalendar"
     static let completionAnimationEnabled = "completionAnimationEnabled"
+    static let detachedWindowAlwaysOnTop = "detachedWindowAlwaysOnTop"
 }
 
 // TODO: Resolve body length of UserPreferences
@@ -441,6 +442,17 @@ class UserPreferences: ObservableObject {
     }() {
         didSet {
             UserPreferences.defaults.set(timeFormatIs24Hour, forKey: PreferencesKeys.timeFormatIs24Hour)
+        }
+    }
+
+    @Published var detachedWindowAlwaysOnTop: Bool = {
+        return defaults.boolWithDefaultValueTrue(forKey: PreferencesKeys.detachedWindowAlwaysOnTop)
+    }() {
+        didSet {
+            UserPreferences.defaults.set(
+                detachedWindowAlwaysOnTop,
+                forKey: PreferencesKeys.detachedWindowAlwaysOnTop
+            )
         }
     }
 

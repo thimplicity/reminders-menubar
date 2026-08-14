@@ -34,6 +34,7 @@ enum RmbSymbol {
     case hashtag
     case pencil
     case pin
+    case pinSlash
     case plus
     case recurrence
     case safari
@@ -132,6 +133,8 @@ enum RmbSymbol {
             return "pencil"
         case .pin:
             return "pin"
+        case .pinSlash:
+            return "pin.slash"
         case .plus:
             return "plus"
         case .recurrence:

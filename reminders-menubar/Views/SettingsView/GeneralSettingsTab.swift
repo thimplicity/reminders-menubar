@@ -47,6 +47,15 @@ struct GeneralSettingsTab: View {
 
             SettingsDivider()
 
+            SettingsSection(rmbLocalized(.detachedWindowSettingsLabel)) {
+                Toggle(
+                    rmbLocalized(.detachedWindowAlwaysOnTopOption),
+                    isOn: $userPreferences.detachedWindowAlwaysOnTop
+                )
+            }
+
+            SettingsDivider()
+
             SettingsSection(rmbLocalized(.preferredLanguageSettingsLabel)) {
                 Picker(String(""), selection: Binding(
                     get: { userPreferences.preferredLanguage ?? "" },

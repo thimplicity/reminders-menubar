@@ -177,6 +177,10 @@ enum RemindersMenuBarLocalizedKeys: String {
     case showTagsBeforeCalendarsOption
     case filterTagRemindersByCalendarOption
     case tagRemindersFilterByCalendarEnabledHelp
+    case detachedWindowSettingsLabel
+    case detachedWindowAlwaysOnTopOption
+    case detachWindowButtonHelp
+    case reattachWindowButtonHelp
 }
 
 struct ReminderMenuBarLocale {
